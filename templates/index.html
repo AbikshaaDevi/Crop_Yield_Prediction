@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Crop Yield Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #e2fac8;
+        }
+        .form-container {
+            background-color: #a4f380;
+            padding: 25px 40px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 10px;
+            font-size: 17px;
+            background-color: #52cc00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #52cc00;
+        }
+        .result {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: green;
+        }
+        .error {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2 style="text-align:center;">Crop Yield Prediction</h2>
+        <form method="POST" action="/">
+            <label for="rainfall_mm">Rainfall (mm):</label>
+            <input type="number" step="0.01" id="rainfall_mm" name="rainfall_mm" required />
+
+            <label for="soil_quality_index">Soil Quality Index:</label>
+            <input type="number" step="0.01" id="soil_quality_index" name="soil_quality_index" required />
+
+            <label for="farm_size_hectares">Farm Size (hectares):</label>
+            <input type="number" step="0.01" id="farm_size_hectares" name="farm_size_hectares" required />
+
+            <label for="sunlight_hours">Sunlight Hours:</label>
+            <input type="number" step="0.01" id="sunlight_hours" name="sunlight_hours" required />
+
+            <label for="fertilizer_kg">Fertilizer Used (kg):</label>
+            <input type="number" step="0.01" id="fertilizer_kg" name="fertilizer_kg" required />
+
+            <button type="submit">Predict Yield</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">{{ prediction }}</div>
+        {% endif %}
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
